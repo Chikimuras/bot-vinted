@@ -23,6 +23,7 @@ async def search_items(
     url = VINTED_BASE_URL + API_CATALOG_ITEMS
 
     try:
+        logger.info(f"Searching Vinted: '{keyword}' (max {price_max}€)")
         data = await session.get(url, params=params)
         items_data = data.get("items", [])
         items: list[VintedItem] = []

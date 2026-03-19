@@ -18,12 +18,14 @@ class VintedSession:
         self._cookie_value: str | None = None
 
     async def initialize(self) -> None:
+        logger.info("Initializing Vinted session...")
         if self._session is None:
             self._session = AsyncSession(impersonate="chrome")
         session = self._session
         assert session is not None
         response = await session.head(VINTED_BASE_URL, headers=DEFAULT_HEADERS)
         self._cookie_value = response.cookies.get(SESSION_COOKIE_NAME)
+        logger.info(f"Session initialized — cookie: {'obtained' if self._cookie_value else 'MISSING'}")
 
     def _decode_jwt_payload(self, token: str) -> dict:
         parts = token.split(".")
@@ -48,6 +50,7 @@ class VintedSession:
         return time.time() >= exp
 
     async def refresh(self) -> None:
+        logger.info("Refreshing Vinted session cookie...")
         if self._session is None:
             self._session = AsyncSession(impersonate="chrome")
         session = self._session
@@ -70,6 +73,7 @@ class VintedSession:
             cookies={SESSION_COOKIE_NAME: self._cookie_value or ""},
         )
         if response.status_code in (401, 403):
+            logger.warning(f"Got {response.status_code} from Vinted — refreshing and retrying")
             await self.refresh()
             response = await self._session.get(
                 url,

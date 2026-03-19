@@ -48,10 +48,12 @@ class PollingTask:
     async def _poll_loop(self):
         """Main polling cycle: check all active searches for new items."""
         searches = self._store.list_searches()
+        logger.info(f"Polling cycle started — {len(searches)} active search(es)")
         for search in searches:
             await self._poll_search(search)
             await asyncio.sleep(10)  # Rate limit: 10s between requests
         self._store.save()
+        logger.info("Polling cycle complete — state saved")
 
     async def _poll_search(self, search: dict) -> None:
         """Poll a single search and notify for new items.
@@ -66,6 +68,7 @@ class PollingTask:
 
         try:
             items = await search_items(self._session, keyword, price_max)
+            logger.info(f"Search '{keyword}': found {len(items)} items")
         except Exception as e:
             logger.error(f"Failed to fetch items for search '{keyword}': {e}")
             return
@@ -73,6 +76,8 @@ class PollingTask:
         # SILENT FIRST POLL: if no seen IDs yet, seed them without notifying
         seen_ids = self._store.get_seen_ids(search_id)
         is_first_poll = len(seen_ids) == 0
+        if is_first_poll:
+            logger.info(f"Search '{keyword}': first poll — seeding {len(items)} items (silent)")
 
         for item in items:
             if is_first_poll:
@@ -81,6 +86,7 @@ class PollingTask:
             elif not self._store.is_seen(search_id, item.id):
                 # New item — notify and mark as seen
                 self._store.mark_seen(search_id, item.id)
+                logger.info(f"New item: {item.title} — {item.price_amount}€")
                 await self._notify(channel_id, item, keyword)
 
     async def _notify(self, channel_id: int, item, keyword: str) -> None:
