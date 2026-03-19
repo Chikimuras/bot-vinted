@@ -12,5 +12,5 @@ wheels/
 # Environment variables
 .env
 
-# Data directory
-data/
+# Data directory (keep .gitkeep, ignore JSON data files)
+data/*.json

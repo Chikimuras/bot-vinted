@@ -1,0 +1,63 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.1, pytest-9.0.2, pluggy-1.6.0 -- /Users/alexandrevelia/Dev/vinted-bot/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/alexandrevelia/Dev/vinted-bot
+configfile: pyproject.toml
+plugins: asyncio-1.3.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 52 items
+
+tests/test_discord.py::TestBuildItemEmbed::test_build_embed_has_correct_title PASSED [  1%]
+tests/test_discord.py::TestBuildItemEmbed::test_build_embed_has_correct_url PASSED [  3%]
+tests/test_discord.py::TestBuildItemEmbed::test_build_embed_has_image_when_photo PASSED [  5%]
+tests/test_discord.py::TestBuildItemEmbed::test_build_embed_no_crash_when_no_photo PASSED [  7%]
+tests/test_discord.py::TestBuildItemEmbed::test_embed_color_green_for_cheap PASSED [  9%]
+tests/test_discord.py::TestBuildItemEmbed::test_embed_color_orange_for_medium PASSED [ 11%]
+tests/test_discord.py::TestBuildItemEmbed::test_embed_color_red_for_expensive PASSED [ 13%]
+tests/test_discord.py::TestBuildItemEmbed::test_embed_has_price_field PASSED [ 15%]
+tests/test_discord.py::TestBuildItemEmbed::test_embed_footer_contains_keyword PASSED [ 17%]
+tests/test_discord.py::TestBuildItemEmbed::test_embed_title_truncated_at_256_chars PASSED [ 19%]
+tests/test_discord.py::TestPollingTask::test_silent_first_poll_no_notification PASSED [ 21%]
+tests/test_discord.py::TestPollingTask::test_second_poll_notifies_new_items PASSED [ 23%]
+tests/test_discord.py::TestPollingTask::test_dedup_no_double_notification PASSED [ 25%]
+tests/test_discord.py::TestPollingTask::test_poll_search_handles_api_error PASSED [ 26%]
+tests/test_discord.py::TestBotCommands::test_search_command_adds_to_store PASSED [ 28%]
+tests/test_discord.py::TestBotCommands::test_list_command_empty_store PASSED [ 30%]
+tests/test_discord.py::TestBotCommands::test_list_command_with_searches PASSED [ 32%]
+tests/test_discord.py::TestBotCommands::test_remove_command_valid_id PASSED [ 34%]
+tests/test_discord.py::TestBotCommands::test_remove_command_invalid_id PASSED [ 36%]
+tests/test_discord.py::TestBotCommands::test_status_command PASSED       [ 38%]
+tests/test_integration.py::TestMainImportable::test_main_importable PASSED [ 40%]
+tests/test_integration.py::TestEnvValidation::test_env_missing_discord_token_exits PASSED [ 42%]
+tests/test_integration.py::TestFullFlowSilentFirstPoll::test_full_flow_search_then_poll PASSED [ 44%]
+tests/test_integration.py::TestFullFlowNewItemNotification::test_full_flow_new_item_notification PASSED [ 46%]
+tests/test_integration.py::TestStoreSavedAfterPollCycle::test_store_saved_after_poll_cycle PASSED [ 48%]
+tests/test_integration.py::TestMultipleSearchesPollCycle::test_multiple_searches_polled PASSED [ 50%]
+tests/test_integration.py::TestBotStoreWiring::test_create_bot_returns_bot_with_commands PASSED [ 51%]
+tests/test_storage.py::TestAddSearch::test_add_search_returns_uuid_and_appears_in_list PASSED [ 53%]
+tests/test_storage.py::TestAddSearch::test_add_multiple_searches_all_appear PASSED [ 55%]
+tests/test_storage.py::TestRemoveSearch::test_remove_search_by_id PASSED [ 57%]
+tests/test_storage.py::TestRemoveSearch::test_remove_nonexistent_returns_false PASSED [ 59%]
+tests/test_storage.py::TestGetSearch::test_get_search_returns_correct PASSED [ 61%]
+tests/test_storage.py::TestGetSearch::test_get_nonexistent_returns_none PASSED [ 63%]
+tests/test_storage.py::TestSeenIds::test_mark_seen_and_is_seen PASSED    [ 65%]
+tests/test_storage.py::TestSeenIds::test_get_seen_ids_returns_set PASSED [ 67%]
+tests/test_storage.py::TestSeenIds::test_get_seen_ids_nonexistent_search_returns_empty_set PASSED [ 69%]
+tests/test_storage.py::TestFifoEviction::test_fifo_eviction_at_limit PASSED [ 71%]
+tests/test_storage.py::TestRobustness::test_first_run_no_crash PASSED    [ 73%]
+tests/test_storage.py::TestRobustness::test_corrupt_file_graceful PASSED [ 75%]
+tests/test_storage.py::TestRobustness::test_round_trip_persistence PASSED [ 76%]
+tests/test_storage.py::TestRobustness::test_atomic_write_no_tmp_file_left PASSED [ 78%]
+tests/test_vinted.py::test_constants_defined PASSED                      [ 80%]
+tests/test_vinted.py::test_vinted_item_from_api_response_full PASSED     [ 82%]
+tests/test_vinted.py::test_vinted_item_from_api_response_missing_photo PASSED [ 84%]
+tests/test_vinted.py::test_vinted_item_url_prefixed PASSED               [ 86%]
+tests/test_vinted.py::test_jwt_not_expired PASSED                        [ 88%]
+tests/test_vinted.py::test_jwt_expired PASSED                            [ 90%]
+tests/test_vinted.py::test_session_initialize_sets_cookie PASSED         [ 92%]
+tests/test_vinted.py::test_search_items_returns_items PASSED             [ 94%]
+tests/test_vinted.py::test_search_items_empty_results PASSED             [ 96%]
+tests/test_vinted.py::test_search_items_filters_by_price PASSED          [ 98%]
+tests/test_vinted.py::test_search_items_handles_missing_photo PASSED     [100%]
+
+============================= 52 passed in 10.44s ==============================
