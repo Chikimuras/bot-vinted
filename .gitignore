@@ -14,3 +14,8 @@ wheels/
 
 # Data directory (keep .gitkeep, ignore JSON data files)
 data/*.json
+
+# IDE files
+.idea/
+.vscode/
+*.iml
